@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lab Listrik Dinamis – Virtual Lab Sandbox & Circuit Master</title>
+<meta name="claude:search" content="Laboratorium virtual Fisika kelas 12 tentang listrik dinamis: rakit rangkaian seri, paralel dan campuran dengan baterai, resistor, lampu, sakelar, sekring. Ada misi bertingkat, uji hukum Ohm kawat, hukum Kirchhoff dua loop, dan kalkulator kWh. Gaya zine neo-brutalis kuning mustard hitam, mirip PhET Circuit Construction.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--y:#f7b924;--k:#1b1608;--p:#ebe2cc;--r:#d62d1f;--g:#1d7a3a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--y:#e0a210;--k:#120e03;--p:#d9cfb6}}
+:root[data-theme="dark"]{--y:#e0a210;--k:#120e03;--p:#d9cfb6}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--y);color:var(--k);font:400 14px/1.5 'Space Mono',ui-monospace,Menlo,monospace;overflow-x:hidden}
+.d,h1,h2,h3{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-style:italic;text-transform:uppercase;font-weight:400;margin:0;letter-spacing:.5px}
+.w{max-width:1120px;margin:0 auto;padding:0 14px}
+.meta{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:11px;padding:8px 0;border-bottom:4px solid var(--k)}
+.rule{border:0;border-top:4px solid var(--k);margin:0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;padding:18px 0;align-items:center}
+h1{font-size:clamp(56px,13vw,150px);line-height:.88;border:4px solid var(--k);padding:10px 14px 6px;background:var(--y);position:relative}
+h1 span{display:block;font-size:.42em;letter-spacing:2px}
+.badge{position:absolute;right:-6px;bottom:-16px;background:var(--y);border:3px solid var(--k);border-radius:99px;padding:2px 14px;font-size:18px;transform:rotate(-4deg)}
+.tag{display:inline-block;background:var(--k);color:var(--y);font-weight:700;font-size:11px;padding:3px 8px;margin:0 6px 6px 0}
+.lead{font-size:15px;font-weight:700;border-top:4px solid var(--k);border-bottom:4px solid var(--k);padding:8px 0;margin:26px 0 12px}
+.hero svg{width:100%;height:auto;max-height:420px}
+.warn{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--k);padding:4px 10px;font-weight:700;font-size:12px;background:var(--p)}
+nav{display:flex;flex-wrap:wrap;border:4px solid var(--k);background:var(--p);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{flex:1 1 120px;font:inherit;font-family:Anton,Impact,sans-serif;font-style:italic;text-transform:uppercase;font-size:19px;padding:10px 6px;border:0;border-right:4px solid var(--k);background:transparent;color:var(--k);cursor:pointer}
+nav button:last-child{border-right:0}
+nav button[aria-selected=true]{background:var(--k);color:var(--y)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--r);outline-offset:2px}
+.card{border:4px solid var(--k);background:var(--p);padding:12px;background-image:radial-gradient(rgba(27,22,8,.16) 1.2px,transparent 1.4px);background-size:7px 7px}
+.card h3{font-size:24px;border-bottom:4px solid var(--k);margin-bottom:10px}
+.g{display:grid;grid-template-columns:270px 1fr;gap:14px;margin:14px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.hide{display:none!important}
+label{display:block;font-weight:700;font-size:12px;margin-top:8px}
+label b{float:right}
+input[type=range]{width:100%;accent-color:var(--k);margin:2px 0}
+input[type=number],select{font:inherit;border:3px solid var(--k);background:var(--p);padding:4px 6px;width:100%;color:var(--k)}
+.btn{font:inherit;font-weight:700;border:3px solid var(--k);background:var(--k);color:var(--y);padding:8px 12px;cursor:pointer;box-shadow:4px 4px 0 var(--r)}
+.btn.o{background:var(--p);color:var(--k);box-shadow:4px 4px 0 var(--k)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pal button{font:inherit;font-weight:700;border:3px solid var(--k);background:var(--y);padding:8px 4px;cursor:grab;color:var(--k)}
+.pal button.on{background:var(--k);color:var(--y)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mt div{border:3px solid var(--k);background:var(--k);color:var(--y);padding:4px 8px;font-size:11px}
+.mt b{display:block;font-size:22px;color:#fff;font-family:Anton,Impact,sans-serif;font-weight:400}
+.zone{border:3px dashed var(--k);padding:8px;margin-bottom:10px;min-height:96px;background:rgba(235,226,204,.6)}
+.zone.ov{background:var(--y)}
+.zone>small{font-weight:700;display:block;margin-bottom:4px}
+.fl{height:10px;border:2px solid var(--k);margin:4px 0 8px;background:repeating-linear-gradient(90deg,var(--k) 0 6px,transparent 6px 22px);background-size:22px 100%;animation:fl var(--d,1s) linear infinite;opacity:.9}
+.fl.off{animation-play-state:paused;opacity:.2}
+@keyframes fl{to{background-position:22px 0}}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.comp{border:3px solid var(--k);background:var(--p);padding:6px 8px;width:150px;position:relative;font-size:12px}
+.comp .x{position:absolute;right:2px;top:0;border:0;background:none;font:inherit;font-weight:700;cursor:pointer;color:var(--k)}
+.comp b{font-size:13px}
+.comp .rd{font-size:11px;font-weight:700;background:var(--k);color:var(--y);padding:2px 4px;margin-top:4px}
+.bulb{width:34px;height:34px;border-radius:50%;border:3px solid var(--k);background:radial-gradient(circle,#fff6b0,#ffb800);opacity:calc(.12 + var(--b,0)*.88);box-shadow:0 0 calc(var(--b,0)*30px) calc(var(--b,0)*10px) rgba(255,200,0,.8);margin:2px 0}
+.comp.burn{border-color:var(--r);animation:sh .15s 6}
+.comp.burn::after{content:"🔥💥";position:absolute;left:36px;top:6px;font-size:24px}
+@keyframes sh{50%{transform:translate(3px,-2px) rotate(1deg)}}
+.alert{border:3px solid var(--r);background:#fff;color:#7a0f06;padding:8px;font-weight:700;margin-top:8px}
+.alert.ok{border-color:var(--g);color:var(--g)}
+.ms{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ms button{flex:1 1 150px}
+.tri{display:inline-block;width:22px}
+table{width:100%;border-collapse:collapse}
+td,th{border:3px solid var(--k);padding:4px;text-align:left;font-size:12px}
+.odo{font-family:Anton,Impact,sans-serif;font-size:44px;letter-spacing:6px;background:var(--k);color:var(--y);display:inline-block;padding:2px 12px}
+.wire{background:var(--k);border:2px solid var(--k);margin:10px 0;overflow:hidden;max-width:100%}
+.wire div{height:100%;background:repeating-linear-gradient(90deg,var(--y) 0 5px,transparent 5px 18px);background-size:18px 100%;animation:fl var(--d,1s) linear infinite}
+footer{margin:22px 0 14px;border:4px solid var(--k);display:grid;grid-template-columns:auto 1fr auto auto;font-weight:700;font-size:11px;background:var(--p)}
+footer>*{padding:8px 10px;border-right:4px solid var(--k)}footer>:last-child{border:0;background:var(--k);color:var(--y)}
+footer .d{font-size:30px;padding:0 10px;background:var(--k);color:var(--y)}
+@media(max-width:800px){.hero,.g,.g2{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.fl,.wire div,.comp.burn{animation:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="meta"><span>DIPRESENTASIKAN OLEH FISIKA KELAS 12</span><span>DESEMBER 2026</span></div>
+<section class="hero">
+ <div>
+  <h1>Lab Listrik<span>Virtual Sandbox &amp; Circuit Master</span><i class="badge d">Terpanas</i></h1>
+  <p class="lead">LABORATORIUM EKSPLORASI LISTRIK DINAMIS: RAKIT, UJI, GOSONG, ULANGI.</p>
+  <span class="tag">HUKUM OHM</span><span class="tag">SERI·PARALEL</span><span class="tag">KIRCHHOFF I &amp; II</span><span class="tag">ENERGI &amp; DAYA</span><span class="tag">MISI BERTINGKAT</span>
+  <p><span class="warn"><svg class="tri" viewBox="0 0 24 22"><path d="M12 1 23 21H1z" fill="none" stroke="#1b1608" stroke-width="3"/><path d="M12 8v6M12 17v1" stroke="#1b1608" stroke-width="3"/></svg>PERHATIAN: ARUS BERLEBIH = KORSLETING. SEKRING ADALAH TEMANMU.</span></p>
+ </div>
+ <svg viewBox="0 0 320 320" role="img" aria-label="Ilustrasi planet kecil berisi lampu dan baterai">
+  <defs><pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="#1b1608"/></pattern></defs>
+  <circle cx="160" cy="160" r="150" fill="#ebe2cc" stroke="#1b1608" stroke-width="6"/>
+  <circle cx="160" cy="160" r="150" fill="url(#ht)" opacity=".35"/>
+  <circle cx="160" cy="160" r="105" fill="none" stroke="#1b1608" stroke-width="3" stroke-dasharray="3 10"/>
+  <g stroke="#1b1608" stroke-width="5" fill="#f7b924" stroke-linejoin="round">
+   <circle cx="160" cy="120" r="46"/><rect x="140" y="160" width="40" height="26"/><path d="M143 172h34M146 182h28" fill="none" stroke-width="3"/>
+   <path d="M150 100l-8 26 18-8-4 26 22-34-16 6 8-22z" fill="#1b1608"/>
+   <rect x="52" y="214" width="74" height="40" transform="rotate(-18 89 234)"/><rect x="62" y="222" width="12" height="24" fill="#1b1608" transform="rotate(-18 89 234)"/>
+   <rect x="204" y="224" width="70" height="30" transform="rotate(16 239 239)" fill="#ebe2cc"/><path d="M214 234l16 0M214 242l30 0" transform="rotate(16 239 239)" stroke-width="3"/>
+   <path d="M44 150l22-20 8 14zM250 110l24 14-10 16z" fill="#ebe2cc"/>
+  </g>
+  <path d="M60 255Q160 310 270 252" fill="none" stroke="#1b1608" stroke-width="5"/>
+ </svg>
+</section>
+<hr class="rule" style="margin-bottom:12px">
+<nav role="tablist" id="nav">
+ <button role="tab" data-tab="lab" aria-selected="true">Lab &amp; Misi</button>
+ <button role="tab" data-tab="kw" aria-selected="false">Kawat</button>
+ <button role="tab" data-tab="kc" aria-selected="false">Kirchhoff</button>
+ <button role="tab" data-tab="kwh" aria-selected="false">Meteran kWh</button>
+</nav>
+
+<!-- LAB -->
+<section id="t-lab">
+ <div class="g">
+  <aside class="card">
+   <h3>Palet</h3>
+   <div class="pal" id="pal">
+    <button draggable="true" data-t="R">Resistor</button><button draggable="true" data-t="L">Lampu</button>
+    <button draggable="true" data-t="F">Sekring</button><button draggable="true" data-t="S">Sakelar</button>
+   </div>
+   <p style="font-size:11px">Seret ke zona di papan. Di HP: ketuk komponen, lalu ketuk zona.</p>
+   <h3>Baterai</h3>
+   <label>GGL ε <b id="eV"></b></label><input type="range" id="e" min="1" max="24" step="0.5" value="12">
+   <label>Hambatan dalam r <b id="rV"></b></label><input type="range" id="r" min="0" max="5" step="0.1" value="1">
+   <div class="mt"><div>AMPEREMETER<b id="mA"></b></div><div>VOLTMETER (TERMINAL)<b id="mV"></b></div><div>HAMBATAN LUAR<b id="mR"></b></div><div>DAYA BEBAN<b id="mP"></b></div></div>
+   <p style="margin-top:10px"><button class="btn o" id="fix">Ganti yang rusak</button> <button class="btn o" id="clr">Kosongkan</button></p>
+  </aside>
+  <div>
+   <div class="card" id="board">
+    <h3>Meja kerja</h3>
+    <div class="zone" data-z="s"><small>SERI · JALUR UTAMA</small><div class="fl" id="f-s"></div><div class="row"></div></div>
+    <div class="zone" data-z="p1"><small>PARALEL · CABANG 1</small><div class="fl" id="f-p1"></div><div class="row"></div></div>
+    <div class="zone" data-z="p2"><small>PARALEL · CABANG 2</small><div class="fl" id="f-p2"></div><div class="row"></div></div>
+    <div id="msg"></div>
+   </div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Mode tantangan</h3>
+  <div class="ms" id="ms"></div>
+  <div id="mb">Pilih misi untuk memulai. Papan akan disetel ulang sesuai soal.</div>
+ </div>
+</section>
+
+<!-- KAWAT -->
+<section id="t-kw" class="hide"><div class="g2">
+ <div class="card"><h3>Hambatan penghantar</h3>
+  <label>Bahan (ρ)</label><select id="kM"><option value="1.7e-8">Tembaga 1,7×10⁻⁸ Ω·m</option><option value="2.8e-8">Aluminium 2,8×10⁻⁸ Ω·m</option><option value="1e-7">Besi 1,0×10⁻⁷ Ω·m</option><option value="1.1e-6">Nikrom 1,1×10⁻⁶ Ω·m</option></select>
+  <label>Panjang L <b id="kLv"></b></label><input type="range" id="kL" min="1" max="200" value="20">
+  <label>Luas penampang A <b id="kAv"></b></label><input type="range" id="kA" min="0.5" max="10" step="0.5" value="2">
+  <label>Tegangan V <b id="kVv"></b></label><input type="range" id="kV" min="1" max="12" step="0.5" value="6">
+ </div>
+ <div class="card"><h3>Hasil</h3><div class="wire" id="kw" style="height:30px"><div></div></div>
+  <p>R = ρ·L / A = <b id="kR"></b></p><p>I = V / R = <b id="kI"></b></p><div class="alert ok" id="kT"></div>
+  <p style="font-size:12px">Coba: gandakan L, lalu gandakan A. Mana yang membuat I naik?</p></div>
+</div></section>
+
+<!-- KIRCHHOFF -->
+<section id="t-kc" class="hide"><div class="g2">
+ <div class="card"><h3>Dua loop, dua sumber</h3>
+  <svg viewBox="0 0 360 210" style="width:100%" font-family="Space Mono,monospace" font-size="12" font-weight="700">
+   <g fill="none" stroke="#1b1608" stroke-width="4"><path d="M20 30H340V180H20z"/><path d="M180 30V180"/></g>
+   <g fill="#f7b924" stroke="#1b1608" stroke-width="3"><rect x="70" y="18" width="50" height="24"/><rect x="240" y="18" width="50" height="24"/><rect x="168" y="90" width="24" height="44"/><rect x="8" y="95" width="24" height="34"/><rect x="328" y="95" width="24" height="34"/></g>
+   <text x="95" y="35" text-anchor="middle" id="s1">R₁</text><text x="265" y="35" text-anchor="middle" id="s2">R₂</text><text x="198" y="116" id="s3">R₃</text><text x="40" y="116" id="s4">ε₁</text><text x="296" y="116" id="s5">ε₂</text>
+   <text x="95" y="62">I₁ →</text><text x="238" y="62">← I₂</text><text x="150" y="156">I₃ ↓ (misal)</text>
+  </svg>
+  <label>ε₁ <b id="a1v"></b></label><input type="range" id="a1" min="1" max="24" value="12">
+  <label>ε₂ <b id="a2v"></b></label><input type="range" id="a2" min="1" max="24" value="6">
+  <label>R₁ <b id="b1v"></b></label><input type="range" id="b1" min="1" max="20" value="4">
+  <label>R₂ <b id="b2v"></b></label><input type="range" id="b2" min="1" max="20" value="2">
+  <label>R₃ <b id="b3v"></b></label><input type="range" id="b3" min="1" max="20" value="6">
+ </div>
+ <div class="card"><h3>Prediksi dulu, uji kemudian</h3>
+  <p>Arah acuan: I₁ dan I₂ keluar dari kutub + sumber lalu menuju R₃, I₃ turun lewat R₃. Hasil negatif berarti arah arus sebenarnya berlawanan.</p>
+  <label>Tebakan I₁ (A)</label><input type="number" id="g1" step="0.01"><label>Tebakan I₂ (A)</label><input type="number" id="g2" step="0.01"><label>Tebakan I₃ (A)</label><input type="number" id="g3" step="0.01">
+  <p><button class="btn" id="kcT">Uji prediksi</button></p><div id="kcR"></div>
+ </div>
+</div></section>
+
+<!-- KWH -->
+<section id="t-kwh" class="hide"><div class="card"><h3>Meteran kWh rumah</h3>
+ <p>Energi W = P · t. Tagihan = kWh × tarif.</p>
+ <table id="kt"><tr><th>Alat</th><th>Daya (W)</th><th>Jam/hari</th><th>Jumlah</th></tr></table>
+ <div class="g2"><div><label>Lama pemakaian (hari)</label><input type="number" id="kd" value="30" min="1"></div><div><label>Tarif (Rp/kWh)</label><input type="number" id="kr" value="1444"></div></div>
+ <p><span class="odo" id="odo"></span> kWh</p><p>Perkiraan biaya: <b id="kb" style="font-size:22px"></b></p><div class="alert ok" id="kn"></div>
+</div></section>
+
+<footer><span class="d">F.I.S</span><span>BERITA EKSKLUSIF · LISTRIK DINAMIS</span><span>HALAMAN 01</span><span>KELAS 12</span></footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const f=(x,d=2)=>isFinite(x)?(+x).toFixed(d).replace('.',','):'∞';
+const NAME={R:'Resistor',L:'Lampu',F:'Sekring 3 A',S:'Sakelar'};
+let S={e:12,r:1,z:{s:[],p1:[],p2:[]},n:0,ln:0,notes:[],arm:null,mi:-1,tries:0},C={};
+const Re=c=>c.x?Infinity:c.t=='S'?(c.on?0:Infinity):c.R;
+const all=()=>[...S.z.s,...S.z.p1,...S.z.p2];
+const mk=t=>{const c={t,id:++S.n,R:t=='R'?6:t=='L'?4:t=='F'?.05:0,on:true,x:null};if(t=='L')c.lb='ABCDEFGH'[S.ln++%8];return c};
+function calc(){
+ const Z=S.z,sum=a=>a.reduce((s,c)=>s+Re(c),0);
+ for(let it=0;it<12;it++){
+  const Rs=sum(Z.s),b=[Z.p1,Z.p2].map(a=>a.length?sum(a):null),act=b.filter(x=>x!==null);
+  let Rp=0;if(act.length){const g=act.reduce((s,x)=>s+(isFinite(x)?(x==0?1e6:1/x):0),0);Rp=g?1/g:Infinity}
+  const Rx=Rs+Rp,empty=!all().length,I=empty||!isFinite(Rx)?0:S.e/(S.r+Rx);
+  let Ib=[0,0];const nz=b.filter(x=>x===0).length;
+  b.forEach((x,i)=>{if(x===null||!isFinite(x))return;Ib[i]=nz?(x==0?I/nz:0):(Rp?I*Rp/x:0)});
+  C={I,Rs,Rp,Rx,empty,Vt:S.e-I*S.r,Ib,P:I*I*(isFinite(Rx)?Rx:0)};
+  let bad=false;
+  ['s','p1','p2'].forEach((k,zi)=>Z[k].forEach(c=>{
+   c.i=k=='s'?I:Ib[zi-1];const R=Re(c);c.v=isFinite(R)?c.i*R:0;c.p=isFinite(R)?c.i*c.i*R:0;
+   let m=null;
+   if(!c.x){
+    if(c.t=='F'&&c.i>3)m='Sekring putus: arus '+f(c.i)+' A melebihi batas 3 A. Sekring sengaja meleleh supaya komponen lain selamat.';
+    if(c.t=='L'&&c.p>30)m='Lampu '+c.lb+' terbakar: daya '+f(c.p)+' W melebihi batas 30 W. P = I²R terlalu besar.';
+    if(c.t=='R'&&c.p>20)m='Resistor terbakar: daya '+f(c.p)+' W melebihi batas 20 W. Arus terlalu besar (hambatan total terlalu kecil atau GGL terlalu tinggi).';
+   }
+   if(m){c.x=1;S.notes.push(m);bad=true}
+  }));
+  if(!bad)return;
+ }
+}
+function render(){
+ ['s','p1','p2'].forEach(k=>{
+  const row=$(`[data-z=${k}] .row`);
+  row.innerHTML=S.z[k].map(c=>`<div class="comp" id="c${c.id}"><button class="x" data-del="${c.id}" aria-label="Hapus">✕</button><b>${NAME[c.t]}${c.lb?' '+c.lb:''}</b>
+  ${c.t=='L'?'<div class="bulb"></div>':''}${c.t=='R'?`<label>R <b id="rv${c.id}">${c.R} Ω</b></label><input type="range" min="1" max="20" step="0.1" value="${c.R}" data-r="${c.id}">`:''}
+  ${c.t=='L'?'<div>R = 4 Ω</div>':''}${c.t=='S'?`<button class="btn o" data-sw="${c.id}" style="padding:2px 8px;box-shadow:none">${c.on?'TUTUP':'TERBUKA'}</button>`:''}<div class="rd" id="rd${c.id}"></div></div>`).join('')||'<small>kosong</small>';
+ });
+ update();
+}
+function update(){
+ S.e=+$('#e').value;S.r=+$('#r').value;$('#eV').textContent=f(S.e,1)+' V';$('#rV').textContent=f(S.r,1)+' Ω';
+ calc();
+ $('#mA').textContent=f(C.I)+' A';$('#mV').textContent=f(C.Vt)+' V';$('#mR').textContent=C.empty?'–':f(C.Rx)+' Ω';$('#mP').textContent=f(C.P)+' W';
+ all().forEach(c=>{const el=$('#c'+c.id);if(!el)return;el.classList.toggle('burn',!!c.x);
+  $('#rd'+c.id).textContent=c.x?'RUSAK':`I=${f(c.i)}A V=${f(c.v)}V`;
+  if(c.t=='L')el.style.setProperty('--b',c.x?0:Math.min(1,c.p/16));});
+ const sp=(k,i)=>{const e=$('#f-'+k);e.classList.toggle('off',i<.001);e.style.setProperty('--d',Math.max(.2,1.6/(i+.05))+'s')};
+ sp('s',C.I);sp('p1',C.Ib[0]);sp('p2',C.Ib[1]);
+ let h=S.notes.map(n=>'⚠ '+n).join('<br>');
+ if(!h&&C.empty)h='Papan kosong. Seret komponen ke zona, mulai dari satu resistor atau lampu di zona SERI.';
+ else if(!h&&!isFinite(C.Rx))h='Rangkaian terbuka: ada sakelar terbuka atau komponen putus, jadi arus = 0.';
+ $('#msg').innerHTML=h?`<div class="alert">${h}</div>`:'';
+}
+function put(t,z){S.z[z].push(mk(t));render()}
+$('#pal').addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',e.target.dataset.t)});
+$('#pal').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;S.arm=S.arm==t?null:t;$$('#pal button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.arm))});
+$$('.zone').forEach(z=>{
+ z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('ov')});
+ z.addEventListener('dragleave',()=>z.classList.remove('ov'));
+ z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('ov');const t=e.dataTransfer.getData('text/plain');if(NAME[t])put(t,z.dataset.z)});
+ z.addEventListener('click',e=>{if(S.arm&&!e.target.closest('.comp')){put(S.arm,z.dataset.z);S.arm=null;$$('#pal button').forEach(b=>b.classList.remove('on'))}});
+});
+$('#board').addEventListener('click',e=>{
+ const d=e.target.dataset;
+ if(d.del){const id=+d.del;for(const k in S.z)S.z[k]=S.z[k].filter(c=>c.id!=id);render()}
+ if(d.sw){const c=all().find(c=>c.id==d.sw);c.on=!c.on;render()}
+});
+$('#board').addEventListener('input',e=>{const id=e.target.dataset.r;if(!id)return;const c=all().find(c=>c.id==id);c.R=+e.target.value;$('#rv'+id).textContent=f(c.R,1)+' Ω';update()});
+$('#e').oninput=$('#r').oninput=update;
+$('#fix').onclick=()=>{all().forEach(c=>c.x=null);S.notes=[];update()};
+const reset=()=>{S.z={s:[],p1:[],p2:[]};S.ln=0;S.notes=[];render()};
+$('#clr').onclick=reset;
+
+/* MISI */
+const lampsOf=()=>all().filter(c=>c.t=='L'&&!c.x);
+const M=[
+ {n:'Misi 1 · Tiga lampu',e:12,r:0,t:'Rancang rangkaian dengan <b>3 lampu</b> (masing-masing 4 Ω) pada ε = 12 V, r = 0, agar <b>lampu A menyala paling terang</b> dan hambatan pengganti luar tepat <b>6 Ω</b>. Lampu A = lampu yang pertama kamu pasang.',
+  chk(){const L=all().filter(c=>c.t=='L'),n=[];if(L.length!=3)return[0,`Kamu memakai ${L.length} lampu, soal meminta 3.`];if(all().some(c=>c.x))return[0,'Ada komponen terbakar. Tekan “Ganti yang rusak”, lalu hindari arus berlebih.'];
+   if(Math.abs(C.Rx-6)>.05)return[0,`Hambatan pengganti = ${f(C.Rx)} Ω, target 6 Ω. Petunjuk: dua lampu paralel (4 Ω ∥ 4 Ω = 2 Ω) lalu seri dengan lampu ketiga (4 Ω).`];
+   const A=L.find(c=>c.lb=='A'),mx=Math.max(...L.map(c=>c.p));if(A.p<mx-1e-6||L.filter(c=>c.p>=mx-1e-6).length>1)return[0,`Hambatan sudah 6 Ω, tapi lampu A (${f(A.p)} W) belum paling terang. Daya P = I²R, jadi lampu terang harus dilalui arus terbesar. Pasang A di jalur seri (arus total), dua lampu lain paralel.`];return[1,'Lampu A menerima arus total 2 A (16 W), dua lampu lain masing-masing 1 A (4 W).']}},
+ {n:'Misi 2 · Pengaman',e:12,r:.5,t:'ε = 12 V, r = 0,5 Ω. Rangkai agar <b>arus total 2,0–2,5 A</b>, ada <b>sekring terpasang seri</b> di jalur utama, dan <b>tidak ada komponen terbakar</b>.',
+  chk(){if(!S.z.s.some(c=>c.t=='F'))return[0,'Sekring belum dipasang di zona SERI. Sekring harus dilalui seluruh arus agar bisa melindungi.'];if(all().some(c=>c.x))return[0,'Sekring putus atau komponen terbakar: arus terlalu besar. Naikkan hambatan total.'];
+   if(C.I<2)return[0,`Arus ${f(C.I)} A kurang dari 2 A. Hambatan total harus lebih kecil: R total = ε/I = 12/2 = 6 Ω (termasuk r).`];if(C.I>2.5)return[0,`Arus ${f(C.I)} A lebih dari 2,5 A. Tambah hambatan; I = ε/(R+r).`];return[1,`Arus ${f(C.I)} A, sekring aman (batas 3 A).`]}},
+ {n:'Misi 3 · Pembagi arus',e:6,r:0,t:'ε = 6 V, r = 0. Pasang <b>dua resistor paralel</b> (cabang 1 dan 2) sehingga <b>arus total 3 A</b> dan arus satu cabang <b>tiga kali</b> cabang lainnya.',
+  chk(){const a=S.z.p1.some(c=>c.t=='R'),b=S.z.p2.some(c=>c.t=='R');if(!a||!b)return[0,'Pasang resistor di kedua cabang paralel.'];if(all().some(c=>c.x))return[0,'Ada komponen terbakar. Ganti dulu, lalu naikkan hambatan.'];
+   if(C.I<2.85||C.I>3.15)return[0,`Arus total ${f(C.I)} A, target 3 A. Hambatan pengganti harus 6 V / 3 A = 2 Ω. Ingat 1/Rp = 1/R₁ + 1/R₂.`];
+   const [x,y]=C.Ib,q=Math.max(x,y)/Math.min(x,y||1e-9);if(q<2.7||q>3.3)return[0,`Perbandingan arus cabang = ${f(q,1)} : 1, target 3 : 1. Pada paralel tegangan sama, jadi I berbanding terbalik dengan R: coba R₁ ≈ 2,7 Ω dan R₂ ≈ 8 Ω.`];return[1,`Arus cabang ${f(x)} A dan ${f(y)} A, perbandingan ${f(q,1)} : 1.`]}}
+];
+let badges=new Set();
+$('#ms').innerHTML=M.map((m,i)=>`<button class="btn o" data-m="${i}">${m.n}</button>`).join('');
+$('#ms').onclick=e=>{const i=e.target.dataset.m;if(i==null)return;S.mi=+i;S.tries=0;$('#e').value=M[i].e;$('#r').value=M[i].r;reset();
+ $('#mb').innerHTML=`<p>${M[i].t}</p><button class="btn" id="go">Uji rangkaian</button><div id="fb"></div>`;
+ $('#go').onclick=()=>{S.tries++;const [ok,msg]=M[S.mi].chk();
+  if(ok){badges.add(S.mi);const sc=Math.max(40,100-(S.tries-1)*20);$('#fb').innerHTML=`<div class="alert ok">🏅 LENCANA DIDAPAT! Skor ${sc}/100 (percobaan ke-${S.tries}). ${msg}<br>Lencana terkumpul: ${badges.size}/${M.length}</div>`}
+  else $('#fb').innerHTML=`<div class="alert">Belum tepat. ${msg}<br>Perbaiki rangkaianmu lalu uji lagi.</div>`};
+ $('#mb').scrollIntoView({behavior:'smooth',block:'nearest'})};
+
+/* TABS */
+$('#nav').onclick=e=>{const t=e.target.dataset.tab;if(!t)return;$$('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==t));['lab','kw','kc','kwh'].forEach(k=>$('#t-'+k).classList.toggle('hide',k!=t))};
+
+/* KAWAT */
+function kaw(){const rho=+$('#kM').value,L=+$('#kL').value,A=+$('#kA').value,V=+$('#kV').value,R=rho*L/(A*1e-6),I=V/R;
+ $('#kLv').textContent=L+' m';$('#kAv').textContent=f(A,1)+' mm²';$('#kVv').textContent=f(V,1)+' V';
+ $('#kR').textContent=R<1?f(R,3)+' Ω':f(R)+' Ω';$('#kI').textContent=f(I)+' A';
+ const w=$('#kw');w.style.width=Math.max(20,L/200*100)+'%';w.style.height=(8+A*5)+'px';w.firstElementChild.style.setProperty('--d',Math.max(.2,2.5/(Math.log10(I+1)+.3))+'s');
+ $('#kT').textContent=I>20?'Arus sangat besar: kawat pendek, tebal, dan hambatan jenis kecil hampir seperti korsleting.':R>20?'Kawat sangat panjang/tipis atau hambatan jenisnya besar, sehingga arus kecil.':'Semakin panjang kawat, semakin besar R. Semakin tebal, semakin kecil R.'}
+['kM','kL','kA','kV'].forEach(i=>$('#'+i).oninput=kaw);
+
+/* KIRCHHOFF */
+const kg=i=>+$('#'+i).value;
+function kcv(){[['a1','V'],['a2','V'],['b1','Ω'],['b2','Ω'],['b3','Ω']].forEach(([i,u])=>$('#'+i+'v').textContent=kg(i)+' '+u);
+ $('#s1').textContent='R₁='+kg('b1');$('#s2').textContent='R₂='+kg('b2');$('#s3').textContent='R₃='+kg('b3');$('#s4').textContent=kg('a1')+'V';$('#s5').textContent=kg('a2')+'V';$('#kcR').innerHTML=''}
+function kcs(){const e1=kg('a1'),e2=kg('a2'),R1=kg('b1'),R2=kg('b2'),R3=kg('b3'),D=R1*R2+R1*R3+R2*R3;
+ return[(e1*(R2+R3)-e2*R3)/D,(e2*(R1+R3)-e1*R3)/D]}
+$('#kcT').onclick=()=>{const [a,b]=kcs(),c=a+b,g=[+$('#g1').value,+$('#g2').value,+$('#g3').value],t=[a,b,c],ok=g.map((x,i)=>$('#g'+(i+1)).value!==''&&Math.abs(x-t[i])<.06);
+ $('#kcR').innerHTML=`<div class="alert ${ok.every(x=>x)?'ok':''}">${ok.every(x=>x)?'Prediksi tepat!':'Belum semua tepat.'}</div><p>Nilai sebenarnya:<br>I₁ = ${f(a)} A ${ok[0]?'✓':'✗'}<br>I₂ = ${f(b)} A ${ok[1]?'✓':'✗'}<br>I₃ = ${f(c)} A ${ok[2]?'✓':'✗'}</p>
+ <p style="font-size:12px">Hukum I (titik cabang): I₃ = I₁ + I₂.<br>Hukum II loop kiri: ε₁ = I₁R₁ + I₃R₃ → ${f(kg('a1'))} = ${f(a*kg('b1')+c*kg('b3'))}<br>Loop kanan: ε₂ = I₂R₂ + I₃R₃ → ${f(kg('a2'))} = ${f(b*kg('b2')+c*kg('b3'))}<br>Tanda negatif = arah arus berlawanan dengan panah acuan.</p>`};
+['a1','a2','b1','b2','b3'].forEach(i=>$('#'+i).oninput=kcv);
+
+/* KWH */
+const AP=[['Lampu LED',10,5,4],['Kulkas',100,24,1],['AC 1 PK',750,8,1],['TV LED',80,5,1],['Kipas angin',45,8,2],['Rice cooker',400,3,1],['Setrika',350,1,1]];
+$('#kt').insertAdjacentHTML('beforeend',AP.map((a,i)=>`<tr><td>${a[0]}</td>${[1,2,3].map(j=>`<td><input type="number" min="0" value="${a[j]}" data-k="${i}"></td>`).join('')}</tr>`).join(''));
+function kwh(){let t=0;$$('#kt tr').forEach((r,i)=>{if(!i)return;const v=[...r.querySelectorAll('input')].map(x=>+x.value);t+=v[0]*v[1]*v[2]/1000});
+ t*=+$('#kd').value;$('#odo').textContent=String(Math.round(t*10)).padStart(6,'0').replace(/(\d)$/,',$1');
+ $('#kb').textContent='Rp '+Math.round(t*+$('#kr').value).toLocaleString('id-ID');
+ $('#kn').textContent='Lihat alat berdaya besar yang menyala lama (AC, kulkas). Energi = P × t, jadi mengurangi jam pakai AC lebih hemat daripada mematikan lampu.'}
+$('#t-kwh').addEventListener('input',kwh);
+
+kaw();kcv();kwh();render();
+</script>
+</body>
+</html>
